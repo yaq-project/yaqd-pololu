@@ -48,7 +48,7 @@ class PololuTicCMD(
                 status = await self.aget_status()
                 self._state["position"] = int(status["Current position"])
                 self._state["destination"] = int(status["Acting target position"])
-                if (self._state["position"] == self._state["destination"]):
+                if self._state["position"] == self._state["destination"]:
                     # once we have stopped, check to apply backlash
                     if not self._correct_backlash():
                         break
