@@ -49,6 +49,7 @@ class PololuTicCMD(
                 self._state["position"] = int(status["Current position"])
                 self._state["destination"] = int(status["Acting target position"])
                 if (self._state["position"] == self._state["destination"]):
+                    # once we have stopped, check to apply backlash
                     if not self._correct_backlash():
                         break
             self._busy = False
@@ -76,8 +77,6 @@ class PololuTicCMD(
     def _correct_backlash(self):
         """if backlash was applied, correct the backlash after movement"""
         if self._apply_backlash:
-        # if we finished moving and are at the destination we initially had for this move command, then commence tha backlash
-            self.logger.info("applying backlash now!")
             self.ticcmd(
                 "--exit-safe-start", "-p", str(int(self._state["destination"] - self.backlash))
             )
@@ -94,6 +93,7 @@ class PololuTicCMD(
             raise NotImplementedError(msg)
         try:
             return_to = self.get_destination()
+            self.logger.info(f"{return_to=}")
             self._state["destination"] = 0
             self._busy = True
             asyncio.get_running_loop().create_task(self._home(return_to))
