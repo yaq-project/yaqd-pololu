@@ -24,8 +24,8 @@ class PololuTicCMD(
         self.cmd = ["ticcmd"]
         if config["serial"]:
             self.cmd += ["-d", config["serial"]]
-        self._awaiting_backlash = False
         self.backlash = self._config["backlash"]
+        self._apply_backlash = False
 
     def ticcmd(self, *args):
         try:
@@ -40,19 +40,21 @@ class PololuTicCMD(
         """Continually monitor and update the current daemon state."""
         self._state["hw_limits"] = [-2147483648, 2147483647]
         while True:
-            status = await self.get_status()
+            status = await self.aget_status()
             self._state["position"] = int(status["Current position"])
-            self._state["destination"] = int(status["Acting target position"])
-            while (
-                self._state["position"] != self._state["destination"]
-            ) and not self._awaiting_backlash:
-                await asyncio.sleep(0.2)
+            while True:
+                await asyncio.sleep(0.1)
                 self.ticcmd("--reset-command-timeout")
-                status = await self.get_status()
+                status = await self.aget_status()
                 self._state["position"] = int(status["Current position"])
                 self._state["destination"] = int(status["Acting target position"])
+                if (self._state["position"] == self._state["destination"]):
+                    if not self._correct_backlash():
+                        break
             self._busy = False
             await self._busy_sig.wait()
+            # destination becomes zero once the timeout fault occurs, so only probe when we are moving the motor
+            self._state["destination"] = int(status["Acting target position"])
 
     def _relative_to_transformed(self, relative_position):
         # steps to units
@@ -66,17 +68,24 @@ class PololuTicCMD(
         self.ticcmd("--resume")
         if (destination - self._state["position"]) * self.backlash > 0:
             destination += self.backlash
-            self._awaiting_backlash = True
-            asyncio.get_running_loop.create_task(self._correct_backlash())
+            self._apply_backlash = True
+        else:
+            self._apply_backlash = False
         self.ticcmd("--exit-safe-start", "-p", str(int(destination)))
 
-    async def _correct_backlash(self):
+    def _correct_backlash(self):
         """if backlash was applied, correct the backlash after movement"""
-        await self._not_busy_sig.wait()
-        self.ticcmd(
-            "--exit-safe-start", "-p", str(int(self._state["destination"] - self.backlash))
-        )
-        self._awaiting_backlash = False
+        if self._apply_backlash:
+        # if we finished moving and are at the destination we initially had for this move command, then commence tha backlash
+            self.logger.info("applying backlash now!")
+            self.ticcmd(
+                "--exit-safe-start", "-p", str(int(self._state["destination"] - self.backlash))
+            )
+            self._apply_backlash = False
+            applying_backlash = True
+        else:
+            applying_backlash = False
+        return applying_backlash
 
     def home(self):
         if not self._config["is_homeable"]:
@@ -97,13 +106,13 @@ class PololuTicCMD(
         await self._not_busy_sig.wait()
         self.set_position(return_to)
 
-    def _get_status(self):
+    def get_status(self):
         return yaml.safe_load(self.ticcmd("-s", "--full"))
 
-    async def get_status(self) -> str:
+    async def aget_status(self) -> str:
         while True:
             try:
-                out = self._get_status()
+                out = self.get_status()
                 break
             except Exception as e:  # if comms break, we keep trying
                 self.logger.error(e, exc_info=True)
