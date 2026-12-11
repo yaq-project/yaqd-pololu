@@ -106,13 +106,16 @@ class PololuTicCMD(
         await self._not_busy_sig.wait()
         self.set_position(return_to)
 
-    def get_status(self):
+    def _get_status(self):
         return yaml.safe_load(self.ticcmd("-s", "--full"))
+
+    def get_status(self):
+        return yaml.dump(self._get_status())
 
     async def aget_status(self) -> str:
         while True:
             try:
-                out = self.get_status()
+                out = self._get_status()
                 break
             except Exception as e:  # if comms break, we keep trying
                 self.logger.error(e, exc_info=True)
