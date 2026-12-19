@@ -118,6 +118,7 @@
         },
         "steps_per_unit": {
             "default": 1.0,
+            "help": "The number of steps to move one unit.",
             "type": "float"
         },
         "unit": {

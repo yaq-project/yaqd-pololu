@@ -7,7 +7,7 @@ serial = "00506203"  # tic identifier
 steps_per_unit = 163840 # 2 rev / mm * 256:1 gear ratio * 20 steps / rev * 16 usteps / step
 unit = "mm"  # screw has 1 mm pitch
 is_homeable = true
-home_dir = "fwd" 
+home_dir = "fwd"
 backlash = 917 # backlash in microsteps
 
 [opa3_bbo]
@@ -17,7 +17,7 @@ serial = "00506604"  # tic identifier
 steps_per_unit = 163840 # 2 rev / mm * 256:1 gear ratio * 20 steps / rev * 16 usteps / step
 unit = "mm"  # screw has 1 mm pitch
 is_homeable = true
-home_dir = "fwd"  
+home_dir = "fwd"
 backlash = 979 # backlash in microsteps
 
 [D3_stage]
@@ -27,5 +27,5 @@ serial = "00506590"  # tic identifier
 steps_per_unit = 163840 # 2 rev / mm * 256:1 gear ratio * 20 steps / rev * 16 usteps / step
 unit = "mm"  # screw has 1 mm pitch
 is_homeable = true
-home_dir = "fwd"  
+home_dir = "fwd"
 backlash = 855 # backlash in microsteps
