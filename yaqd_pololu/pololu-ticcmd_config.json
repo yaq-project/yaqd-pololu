@@ -1,0 +1,320 @@
+{
+    "$schema": "http://json-schema.org/draft-04/schema",
+    "additionalProperties": {
+        "additionalProperties": false,
+        "name": "shared-settings",
+        "properties": {
+            "backlash": {
+                "default": 0.0,
+                "description": "The direction and distance (in steps) to travel for backlash correction.  use negative value for backlash in the reverse direction.",
+                "format": "float",
+                "type": [
+                    "number",
+                    "null"
+                ]
+            },
+            "enable": {
+                "default": true,
+                "description": "Disable this daemon. The kind entry-point will not attempt to start this daemon.",
+                "type": [
+                    "boolean",
+                    "null"
+                ]
+            },
+            "home_dir": {
+                "description": "The direction of travel for homing.",
+                "enum": [
+                    "fwd",
+                    "rev"
+                ],
+                "title": "dir",
+                "type": "string"
+            },
+            "is_homeable": {
+                "default": false,
+                "description": "Determines whether the is-homeable trait is used.",
+                "type": [
+                    "boolean",
+                    "null"
+                ]
+            },
+            "limits": {
+                "default": [
+                    -1e+300,
+                    1e+300
+                ],
+                "description": "Configuration limits are strictly optional.",
+                "items": {
+                    "format": "double",
+                    "type": "number"
+                },
+                "type": [
+                    "array",
+                    "null"
+                ]
+            },
+            "log_level": {
+                "default": "info",
+                "description": "Set daemon log-level.",
+                "enum": [
+                    "debug",
+                    "info",
+                    "notice",
+                    "warning",
+                    "error",
+                    "critical",
+                    "alert",
+                    "emergency"
+                ],
+                "title": "level",
+                "type": [
+                    "string",
+                    "null"
+                ]
+            },
+            "log_to_file": {
+                "default": false,
+                "description": "Optionally force logging to a file.",
+                "type": [
+                    "boolean",
+                    "null"
+                ]
+            },
+            "make": {
+                "default": null,
+                "type": [
+                    "string",
+                    "null"
+                ]
+            },
+            "model": {
+                "default": null,
+                "type": [
+                    "string",
+                    "null"
+                ]
+            },
+            "native_limits": {
+                "default": [
+                    -1e+300,
+                    1e+300
+                ],
+                "description": "Bounds of motion specified in native coordinates.  To specify bounds in transformed coordinates, use limits.",
+                "items": {
+                    "format": "double",
+                    "type": "number"
+                },
+                "type": [
+                    "array",
+                    "null"
+                ]
+            },
+            "out_of_limits": {
+                "default": "closest",
+                "description": "Control behavior of daemon when set_position is given a value outside of limits.",
+                "enum": [
+                    "closest",
+                    "ignore",
+                    "error"
+                ],
+                "title": "haslimits.out_of_limits",
+                "type": [
+                    "string",
+                    "null"
+                ]
+            },
+            "port": {
+                "description": "TCP port for daemon to occupy.",
+                "format": "int32",
+                "type": "integer"
+            },
+            "serial": {
+                "default": null,
+                "description": "Serial number for the particular device represented by the daemon",
+                "type": [
+                    "string",
+                    "null"
+                ]
+            },
+            "steps_per_unit": {
+                "default": 1.0,
+                "format": "float",
+                "type": [
+                    "number",
+                    "null"
+                ]
+            },
+            "unit": {
+                "default": "step",
+                "description": "unit of motion",
+                "type": [
+                    "string",
+                    "null"
+                ]
+            }
+        },
+        "type": "object"
+    },
+    "patternProperties": {
+        "^[a-zA-Z_][a-zA-Z0-9_]*$": {
+            "additionalProperties": false,
+            "properties": {
+                "backlash": {
+                    "default": 0.0,
+                    "description": "The direction and distance (in steps) to travel for backlash correction.  use negative value for backlash in the reverse direction.",
+                    "format": "float",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "enable": {
+                    "default": true,
+                    "description": "Disable this daemon. The kind entry-point will not attempt to start this daemon.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "home_dir": {
+                    "description": "The direction of travel for homing.",
+                    "enum": [
+                        "fwd",
+                        "rev"
+                    ],
+                    "title": "dir",
+                    "type": "string"
+                },
+                "is_homeable": {
+                    "default": false,
+                    "description": "Determines whether the is-homeable trait is used.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "limits": {
+                    "default": [
+                        -1e+300,
+                        1e+300
+                    ],
+                    "description": "Configuration limits are strictly optional.",
+                    "items": {
+                        "format": "double",
+                        "type": "number"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "log_level": {
+                    "default": "info",
+                    "description": "Set daemon log-level.",
+                    "enum": [
+                        "debug",
+                        "info",
+                        "notice",
+                        "warning",
+                        "error",
+                        "critical",
+                        "alert",
+                        "emergency"
+                    ],
+                    "title": "level",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "log_to_file": {
+                    "default": false,
+                    "description": "Optionally force logging to a file.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
+                "make": {
+                    "default": null,
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "model": {
+                    "default": null,
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "native_limits": {
+                    "default": [
+                        -1e+300,
+                        1e+300
+                    ],
+                    "description": "Bounds of motion specified in native coordinates.  To specify bounds in transformed coordinates, use `limits`.",
+                    "items": {
+                        "format": "double",
+                        "type": "number"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "out_of_limits": {
+                    "default": "closest",
+                    "description": "Control behavior of daemon when set_position is given a value outside of limits.",
+                    "enum": [
+                        "closest",
+                        "ignore",
+                        "error"
+                    ],
+                    "title": "haslimits.out_of_limits",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "port": {
+                    "description": "TCP port for daemon to occupy.",
+                    "format": "int32",
+                    "type": "integer"
+                },
+                "serial": {
+                    "default": null,
+                    "description": "Serial number for the particular device represented by the daemon",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "steps_per_unit": {
+                    "default": 1.0,
+                    "format": "float",
+                    "type": [
+                        "number",
+                        "null"
+                    ]
+                },
+                "unit": {
+                    "default": "step",
+                    "description": "unit of motion",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "port",
+                "home_dir"
+            ],
+            "type": "object"
+        }
+    },
+    "title": "config",
+    "type": "object"
+}

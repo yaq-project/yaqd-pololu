@@ -19,6 +19,7 @@ symbols = ["fwd", "rev"]
 [config]
 steps_per_unit.type = "float"
 steps_per_unit.default = 1.0
+steps_per_unit.help = "The number of steps to move one unit."
 
 is_homeable.type = "boolean"
 is_homeable.default = false

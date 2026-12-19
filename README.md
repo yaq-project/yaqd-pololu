@@ -16,3 +16,9 @@ This package contains the following daemon(s):
 Maintainers:
 
 - Dan Kohler
+
+## pololu-ticcmd
+
+A general purpose daemon that works well for linear stages and rotational stages, where the relationship between the stepper position and the units of motion are linearly related.
+
+To get this daemon working, first use the Pololu GUI or ticcmd interface to optimize motor parameters like acceleration, maximum velocity, current profile, and how homing switches work (if used).  Then adjust the few daemon config parameters and you are ready to go.
