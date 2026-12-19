@@ -5,6 +5,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+- pololu-ticcmd: new traits `is-homeable`, `is-discrete`
+- pololu-ticcmd: config has backlash corrections options
+- pololu-ticcmd: add example config
+
 ## [2025.04.0]
 
 ### Changed
